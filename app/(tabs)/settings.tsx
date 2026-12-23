@@ -20,6 +20,7 @@ import { Card } from '@/components/Card';
 import { Screen } from '@/components/Screen';
 import { SectionLabel } from '@/components/SectionLabel';
 import { TextSizeControl } from '@/components/TextSizeControl';
+import { SupportDeveloperSection } from '@/components/SupportDeveloperSection';
 import { VacationModeCard } from '@/components/VacationModeCard';
 import { useTranslation } from '@/i18n/context';
 import { getAppDisplayVersion } from '@/lib/app-version';
@@ -465,6 +466,9 @@ export default function SettingsScreen() {
           {t('settings.exportDataDescription')}
         </AppText>
       </Card>
+
+      <SectionLabel>{t('settings.supportDeveloper.section')}</SectionLabel>
+      <SupportDeveloperSection />
 
       <SectionLabel>{t('settings.about')}</SectionLabel>
       <Card>
