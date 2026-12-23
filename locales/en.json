@@ -476,6 +476,21 @@
     "yourData": "Your data",
     "exportDataDescription": "Save journal, prayers, favorites, and progress as a JSON file you can keep or share.",
     "offlineReading": "Offline reading",
+    "supportDeveloper": {
+      "section": "Support the app",
+      "title": "Optional gift",
+      "body": "Faith & Family is free — no ads, no account. If this rhythm has been a blessing to your home, you may leave a one-time thank-you. It never unlocks features; it simply helps cover time and hosting.",
+      "tierGrateful": "A grateful thank-you",
+      "tierGenerous": "A generous thank-you",
+      "tierBlessing": "A blessing",
+      "loadingStore": "Checking the store…",
+      "storeNotReady": "One-time thank-yous will appear here after the next app update once giving is wired in the stores. You can always reach us by email.",
+      "previewBuildHint": "Thank-yous run through Apple and Google in a production build. In Expo Go or preview, email us if you would like to give.",
+      "emailLink": "Email us",
+      "externalLink": "Give on the web",
+      "emailSubject": "Faith & Family — thank you",
+      "tipA11y": "Send a thank-you of {{amount}}"
+    },
     "about": "About",
     "aboutText": "Faith & Family v{{version}} · Morning reading, dinner talk, bedtime prayer. Scripture from the World English Bible (public domain). All data stays on this device unless you export a backup.",
     "importModalTitle": "Import backup",
@@ -643,7 +658,11 @@
     "doneTitle": "Done",
     "exportFailedTitle": "Export failed",
     "exportFailedMessage": "Could not open the share sheet. Please try again.",
-    "removeRequestTitle": "Remove request?"
+    "removeRequestTitle": "Remove request?",
+    "tipThankYouTitle": "Thank you",
+    "tipThankYouMessage": "Your generosity encourages us to keep improving Faith & Family for families like yours. God bless you.",
+    "tipFailedTitle": "Could not complete",
+    "tipFailedMessage": "The thank-you did not go through. You were not charged. Try again later or email us if it keeps failing."
   },
   "validation": {
     "questionRequired": "Please enter a question.",

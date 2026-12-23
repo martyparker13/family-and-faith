@@ -476,6 +476,21 @@
     "yourData": "Tus datos",
     "exportDataDescription": "Guarda diario, oraciones, favoritos y progreso como archivo JSON que puedes conservar o compartir.",
     "offlineReading": "Lectura sin conexión",
+    "supportDeveloper": {
+      "section": "Apoyar la app",
+      "title": "Regalo opcional",
+      "body": "Fe y Familia es gratuita — sin anuncios ni cuenta. Si este ritmo ha sido una bendición para tu hogar, puedes dejar un agradecimiento único. No desbloquea funciones; solo ayuda con el tiempo y el alojamiento.",
+      "tierGrateful": "Un gracias",
+      "tierGenerous": "Un gracias generoso",
+      "tierBlessing": "Una bendición",
+      "loadingStore": "Consultando la tienda…",
+      "storeNotReady": "Los agradecimientos únicos aparecerán aquí en la próxima actualización, cuando las tiendas estén configuradas. Siempre puedes escribirnos.",
+      "previewBuildHint": "Los agradecimientos pasan por Apple y Google en una compilación de producción. En Expo Go o vista previa, escríbenos si deseas dar.",
+      "emailLink": "Escríbenos",
+      "externalLink": "Dar en la web",
+      "emailSubject": "Fe y Familia — gracias",
+      "tipA11y": "Enviar un agradecimiento de {{amount}}"
+    },
     "about": "Acerca de",
     "aboutText": "Fe y Familia v{{version}} · Lectura matutina, charla en la cena, oración al acostarse. Escritura de la World English Bible (dominio público). Todos los datos permanecen en este dispositivo a menos que exportes una copia de seguridad.",
     "importModalTitle": "Importar copia de seguridad",
@@ -643,7 +658,11 @@
     "doneTitle": "Listo",
     "exportFailedTitle": "Exportación fallida",
     "exportFailedMessage": "No se pudo abrir la hoja de compartir. Inténtalo de nuevo.",
-    "removeRequestTitle": "¿Eliminar petición?"
+    "removeRequestTitle": "¿Eliminar petición?",
+    "tipThankYouTitle": "Gracias",
+    "tipThankYouMessage": "Tu generosidad nos anima a seguir mejorando Fe y Familia para familias como la tuya. Dios te bendiga.",
+    "tipFailedTitle": "No se pudo completar",
+    "tipFailedMessage": "El agradecimiento no se completó. No se te cobró. Inténtalo más tarde o escríbenos si sigue fallando."
   },
   "validation": {
     "questionRequired": "Por favor ingresa una pregunta.",
