@@ -2,8 +2,9 @@
 
 A warm, family-friendly Bible app for reading, talking, and praying through
 the whole Bible in a year — together. Built with Expo (managed workflow),
-TypeScript, and expo-router. Everything is stored on-device: no accounts, no
-backend.
+TypeScript, and expo-router. Family data is **local-first** (Zustand +
+AsyncStorage). Optional **Link devices** sync and Stripe donations use HTTPS
+API routes on Vercel — see `docs/privacy.html` and `api/sync/migrations/`.
 
 ## Running the app
 

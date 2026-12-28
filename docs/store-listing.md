@@ -65,11 +65,11 @@ PRAYERS, GUIDANCE, JOURNAL & MORE
 • Memory verse practice with tap-to-reveal words
 • Family journal becomes a year-end keepsake export
 • Advent seasonal overlay · Catch-up mode when life gets messy
-• Import/export backup JSON for a second device
+• Import/export backup JSON · Optional Link devices sync across phones/tablets
 
 MADE FOR FAMILIES
 • Read-aloud narration · Offline reading · Light & dark mode
-• No accounts · No ads · No tracking · Private by design
+• No email account required · No ads · No tracking · Private by design
 
 Scripture quotations are from the World English Bible (public domain).
 
@@ -88,9 +88,15 @@ characters; it fits).
 
 ## Review questionnaires — suggested answers
 
-**Apple privacy "nutrition label":** Data Not Collected. (The only network
-traffic is fetching public-domain Bible text from bible-api.com; no
-identifiers are sent.)
+**Apple privacy nutrition label:**
+
+- **Default app (no Link devices, no donation):** Data Not Collected except
+  bible-api.com chapter fetches (IP only; no family content).
+- **If Link devices is enabled in a build:** declare user-provided content
+  (journal, prayers) and app functionality data stored on your server — not
+  used for tracking. Review with App Store Connect before submitting that build.
+- **If Stripe donations are enabled:** purchases handled by Apple/Stripe
+  per their labels.
 
 **Apple age rating:** answer "none" to all sensitive-content questions →
 rates 4+. Do NOT opt into the Kids Category — the app is parent-directed.
@@ -102,8 +108,11 @@ interaction features, no data sharing → rates Everyone.
 program — same reasoning as iOS: the app is used by families but directed
 at the parent account holder.
 
-**Play Data safety form:** No data collected, no data shared. App encrypts
-no data in transit on our servers (we have none).
+**Play Data safety form:**
+
+- Default: no data collected for core devotional use.
+- If shipping **Link devices:** disclose optional backup stored on your
+  server (encrypted in transit via HTTPS); data not sold; deletion on request.
 
 ---
 
