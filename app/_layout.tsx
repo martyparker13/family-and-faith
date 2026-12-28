@@ -197,6 +197,7 @@ function RootStack() {
         <Stack.Screen name="day/[day]/devotional" options={{ title: t('navigation.devotional') }} />
         <Stack.Screen name="day/[day]/prayer" options={{ title: t('navigation.familyPrayer') }} />
         <Stack.Screen name="guidance/[id]" options={{ title: t('navigation.scriptureGuidance') }} />
+        <Stack.Screen name="donate" options={{ title: t('navigation.donate') }} />
       </Stack>
     </>
   );
