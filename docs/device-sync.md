@@ -1,0 +1,65 @@
+# Optional device sync (Link devices)
+
+Faith & Family stays **local-first**. **Link devices** is opt-in: it copies a
+`FamilyBackup` JSON document to Neon (via Vercel serverless) so another phone
+or tablet in your family can merge the same progress, journal, prayers, and
+settings.
+
+Manual **Export / Import** in Settings still works and uses the same merge
+rules as sync.
+
+## Architecture (short)
+
+| Piece | Location |
+|-------|----------|
+| Client UI | Settings → Link devices (`components/DeviceSyncSection.tsx`) |
+| Local link state | `store/sync.ts` (`ff-sync-link`) |
+| Backup shape | `lib/export-data.ts` (`BACKUP_VERSION = 2`) |
+| Merge | `lib/import-data.ts` (`mergeBackupIntoLocal`) |
+| Pull/push | `lib/sync/run-sync.ts` |
+| API | `api/sync/family/create`, `join`, `state` |
+| DB migration | `api/sync/migrations/001_init.sql` |
+
+**Auth:** Create family → invite code + device bearer token. Join with code →
+new device token. API uses `Authorization: Bearer <token>` (only a hash is
+stored in Neon).
+
+**Conflicts:** Server revision + optimistic concurrency; client merges on pull
+(keep-newer timestamps, same as import).
+
+## Operator setup (Neon + Vercel)
+
+1. **Neon:** Create a project → SQL Editor → run `api/sync/migrations/001_init.sql`.
+2. **Vercel** (same project as Stripe donations is fine):
+
+   | Variable | Purpose |
+   |----------|---------|
+   | `NEON_DATABASE_URL` | Pooled Postgres connection string |
+   | `SYNC_TOKEN_PEPPER` | Optional secret mixed into device-token hashes |
+
+3. **Expo / EAS** (preview/production env):
+
+   | Variable | Purpose |
+   |----------|---------|
+   | `EXPO_PUBLIC_SYNC_API_URL` | `https://your-deployment.vercel.app` |
+   | | If unset, falls back to `EXPO_PUBLIC_DONATIONS_API_URL` |
+
+4. **Smoke test** after deploy:
+
+   ```bash
+   curl -s -X POST "$BASE/api/sync/family/create" | jq
+   ```
+
+5. In the app (build with env above): Settings → **Create family link** → copy
+   invite code → second device **Join** → **Sync now** on both.
+
+## Privacy
+
+See `docs/privacy.html`. Sync stores family-entered content on our servers
+when enabled; default builds without Link devices do not send family data.
+
+## Roadmap (not in Phase 1)
+
+- Client-side E2E encryption (passphrase never sent to server)
+- Background sync on app open
+- Upload journal voice / challenge photos to blob storage

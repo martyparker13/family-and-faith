@@ -4,7 +4,7 @@ A warm, family-friendly Bible app for reading, talking, and praying through
 the whole Bible in a year — together. Built with Expo (managed workflow),
 TypeScript, and expo-router. Family data is **local-first** (Zustand +
 AsyncStorage). Optional **Link devices** sync and Stripe donations use HTTPS
-API routes on Vercel — see `docs/privacy.html` and `api/sync/migrations/`.
+API routes on Vercel — see `docs/device-sync.md` and `docs/privacy.html`.
 
 ## Running the app
 
@@ -131,6 +131,14 @@ node scripts/generate-guidance.js
 
 Each generator validates its output (counts, word ranges, no duplicate
 chapters, fill-in-the-blank presence, …) before writing.
+
+## Optional Link devices sync
+
+Server routes live under `api/sync/` and use Neon (`NEON_DATABASE_URL` on
+Vercel). The app shows **Link devices** in Settings only when
+`EXPO_PUBLIC_SYNC_API_URL` (or the donations API URL) is configured.
+
+Operator checklist: `docs/device-sync.md`.
 
 ## Bible text at runtime
 
