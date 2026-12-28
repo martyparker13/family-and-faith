@@ -1,14 +1,15 @@
 import * as Linking from 'expo-linking';
-import * as WebBrowser from 'expo-web-browser';
+import { router } from 'expo-router';
 import React from 'react';
 import { Pressable, View } from 'react-native';
 
+import { AppButton } from '@/components/AppButton';
 import { AppText } from '@/components/AppText';
 import { Card } from '@/components/Card';
-import { SupportDeveloperIapSection } from '@/components/SupportDeveloperIapSection';
 import { useTranslation } from '@/i18n/context';
 import { EXTERNAL_DONATE_URL, SUPPORT_EMAIL } from '@/lib/donations/config';
 import { isNativeIapRuntime } from '@/lib/donations/runtime';
+import { isStripeDonationsConfigured } from '@/lib/donations/stripe-env';
 import { useTheme } from '@/lib/theme-context';
 
 function openEmail(t: (key: string) => string) {
@@ -16,16 +17,12 @@ function openEmail(t: (key: string) => string) {
   void Linking.openURL(`mailto:${SUPPORT_EMAIL}?subject=${subject}`);
 }
 
-function openExternalDonate() {
-  if (!EXTERNAL_DONATE_URL) return;
-  void WebBrowser.openBrowserAsync(EXTERNAL_DONATE_URL);
-}
-
 /** Optional generosity — never gates app features. */
 export function SupportDeveloperSection() {
   const theme = useTheme();
   const { t } = useTranslation();
-  const iapRuntime = isNativeIapRuntime();
+  const nativeBuild = isNativeIapRuntime();
+  const stripeReady = isStripeDonationsConfigured();
 
   return (
     <View style={{ gap: theme.spacing.md }}>
@@ -36,15 +33,20 @@ export function SupportDeveloperSection() {
         <AppText variant="small" color={theme.colors.textMuted} style={{ marginTop: theme.spacing.sm }}>
           {t('settings.supportDeveloper.body')}
         </AppText>
-      </Card>
-
-      {iapRuntime ? <SupportDeveloperIapSection /> : (
-        <Card>
-          <AppText variant="small" color={theme.colors.textMuted}>
-            {t('settings.supportDeveloper.previewBuildHint')}
+        {nativeBuild && stripeReady ? (
+          <AppButton
+            label={t('settings.supportDeveloper.donateCta')}
+            onPress={() => router.push('/donate')}
+            style={{ marginTop: theme.spacing.lg }}
+          />
+        ) : (
+          <AppText variant="small" color={theme.colors.textMuted} style={{ marginTop: theme.spacing.md }}>
+            {nativeBuild
+              ? t('settings.supportDeveloper.stripeNotReady')
+              : t('settings.supportDeveloper.previewBuildHint')}
           </AppText>
-        </Card>
-      )}
+        )}
+      </Card>
 
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: theme.spacing.md }}>
         <Pressable
@@ -58,7 +60,7 @@ export function SupportDeveloperSection() {
         </Pressable>
         {EXTERNAL_DONATE_URL ? (
           <Pressable
-            onPress={openExternalDonate}
+            onPress={() => void Linking.openURL(EXTERNAL_DONATE_URL as string)}
             accessibilityRole="link"
             style={({ pressed }) => ({ opacity: pressed ? 0.7 : 1 })}
           >

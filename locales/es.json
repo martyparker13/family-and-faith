@@ -17,7 +17,8 @@
     "scriptureGuidance": "Guía bíblica",
     "familyJournal": "Diario familiar",
     "prayerList": "Lista de oración",
-    "kidQuestions": "Preguntas de los niños"
+    "kidQuestions": "Preguntas de los niños",
+    "donate": "Apoyar la app"
   },
   "common": {
     "cancel": "Cancelar",
@@ -489,7 +490,9 @@
       "emailLink": "Escríbenos",
       "externalLink": "Dar en la web",
       "emailSubject": "Fe y Familia — gracias",
-      "tipA11y": "Enviar un agradecimiento de {{amount}}"
+      "tipA11y": "Enviar un agradecimiento de {{amount}}",
+      "donateCta": "Dar un agradecimiento",
+      "stripeNotReady": "Los agradecimientos aparecerán aquí cuando Stripe esté conectado en la próxima compilación de producción. Siempre puedes escribirnos."
     },
     "about": "Acerca de",
     "aboutText": "Fe y Familia v{{version}} · Lectura matutina, charla en la cena, oración al acostarse. Escritura de la World English Bible (dominio público). Todos los datos permanecen en este dispositivo a menos que exportes una copia de seguridad.",
@@ -663,6 +666,25 @@
     "tipThankYouMessage": "Tu generosidad nos anima a seguir mejorando Fe y Familia para familias como la tuya. Dios te bendiga.",
     "tipFailedTitle": "No se pudo completar",
     "tipFailedMessage": "El agradecimiento no se completó. No se te cobró. Inténtalo más tarde o escríbenos si sigue fallando."
+  },
+  "donate": {
+    "introTitle": "Gracias por considerar un regalo",
+    "introBody": "Fe y Familia sigue siendo gratuita — sin anuncios ni cuenta. Un regalo ayuda con el alojamiento y el desarrollo. Nada en la app se desbloquea; es simplemente generosidad.",
+    "chooseAmount": "Elige un monto",
+    "customPlaceholder": "Otro monto (USD)",
+    "customA11y": "Monto personalizado en dólares",
+    "frequency": "¿Con qué frecuencia?",
+    "modeOneTime": "Una vez",
+    "modeMonthly": "Mensual",
+    "monthlyNote": "Los regalos mensuales se renuevan hasta que cancelas en la hoja de pago o con tu proveedor de tarjeta. Puedes cambiar o detener cuando quieras.",
+    "summary": "{{amount}} · {{frequency}}",
+    "continue": "Continuar",
+    "paymentMethodsNote": "Continuar abre una hoja segura con Apple Pay, tarjeta y otros métodos activados en Stripe. PayPal puede activarse en el panel de Stripe (fase 2 si no aparece).",
+    "invalidAmountTitle": "Revisa el monto",
+    "invalidAmountMessage": "Ingresa entre $1 y $999, o elige un monto sugerido.",
+    "unavailableExpoGo": "Los agradecimientos usan Apple Pay y tarjeta en una compilación de producción de Fe y Familia. En Expo Go, escríbenos si deseas dar.",
+    "unavailableNotConfigured": "Los agradecimientos aún no están conectados en esta compilación. Cuando Marty conecte Stripe, actualiza la app o prueba una compilación más reciente. Siempre puedes escribirnos.",
+    "backToSettings": "Volver a Ajustes"
   },
   "validation": {
     "questionRequired": "Por favor ingresa una pregunta.",

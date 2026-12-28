@@ -17,7 +17,8 @@
     "scriptureGuidance": "Scripture Guidance",
     "familyJournal": "Family Journal",
     "prayerList": "Prayer List",
-    "kidQuestions": "Kid Questions"
+    "kidQuestions": "Kid Questions",
+    "donate": "Support the app"
   },
   "common": {
     "cancel": "Cancel",
@@ -489,7 +490,9 @@
       "emailLink": "Email us",
       "externalLink": "Give on the web",
       "emailSubject": "Faith & Family — thank you",
-      "tipA11y": "Send a thank-you of {{amount}}"
+      "tipA11y": "Send a thank-you of {{amount}}",
+      "donateCta": "Give a thank-you",
+      "stripeNotReady": "Thank-yous will open here after Stripe is connected in the next production build. You can always reach us by email."
     },
     "about": "About",
     "aboutText": "Faith & Family v{{version}} · Morning reading, dinner talk, bedtime prayer. Scripture from the World English Bible (public domain). All data stays on this device unless you export a backup.",
@@ -663,6 +666,25 @@
     "tipThankYouMessage": "Your generosity encourages us to keep improving Faith & Family for families like yours. God bless you.",
     "tipFailedTitle": "Could not complete",
     "tipFailedMessage": "The thank-you did not go through. You were not charged. Try again later or email us if it keeps failing."
+  },
+  "donate": {
+    "introTitle": "Thank you for considering a gift",
+    "introBody": "Faith & Family stays free — no ads, no account. A gift helps with hosting and development. Nothing in the app is unlocked; it is simply generosity.",
+    "chooseAmount": "Choose an amount",
+    "customPlaceholder": "Other amount (USD)",
+    "customA11y": "Custom amount in US dollars",
+    "frequency": "How often?",
+    "modeOneTime": "One-time",
+    "modeMonthly": "Monthly",
+    "monthlyNote": "Monthly gifts renew until you cancel in the payment sheet or with your card provider. You can change or stop anytime.",
+    "summary": "{{amount}} · {{frequency}}",
+    "continue": "Continue",
+    "paymentMethodsNote": "Continue opens a secure sheet with Apple Pay, card, and other methods enabled in Stripe. PayPal can be turned on in the Stripe Dashboard (phase 2 if not visible).",
+    "invalidAmountTitle": "Check the amount",
+    "invalidAmountMessage": "Enter between $1 and $999, or pick a preset.",
+    "unavailableExpoGo": "Thank-yous use Apple Pay and card in a production build of Faith & Family. In Expo Go, email us if you would like to give.",
+    "unavailableNotConfigured": "Thank-yous are not wired yet in this build. After Marty connects Stripe, update the app or try a newer build. You can always email us.",
+    "backToSettings": "Back to Settings"
   },
   "validation": {
     "questionRequired": "Please enter a question.",

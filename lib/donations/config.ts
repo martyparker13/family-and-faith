@@ -1,23 +1,26 @@
 /**
- * Optional tip / donation product IDs — must match App Store Connect and Google Play.
- * No secrets here; only public store SKU identifiers.
+ * Optional donations — public config only (no secrets).
+ * Stripe Payment Sheet is the primary path; legacy store SKUs are deprecated.
  */
 
 export const SUPPORT_EMAIL = 'contact@forgefaithmedia.com';
 
-/** Set when Marty has a Ko-fi (or similar) page; leave null until IAP is live or legal approves external link. */
+/** Optional hosted page (e.g. support.html); not used for in-app Stripe checkout. */
 export const EXTERNAL_DONATE_URL: string | null = null;
 
+export type DonationMode = 'one_time' | 'monthly';
+
+/** @deprecated Consumable IAP tiers replaced by Stripe — kept for migration notes only. */
 export type TipTierId = 'grateful' | 'generous' | 'blessing';
 
+/** @deprecated Use DONATION_PRESET_AMOUNTS_USD in amounts.ts */
 export type TipTierConfig = {
   id: TipTierId;
-  /** Same SKU on both stores (recommended for simplicity). */
   productId: string;
-  /** i18n key under settings.supportDeveloper.* for short label when store price is unavailable. */
   fallbackLabelKey: string;
 };
 
+/** @deprecated App Store / Play consumable SKUs — do not surface in UI */
 export const TIP_TIERS: TipTierConfig[] = [
   {
     id: 'grateful',
@@ -36,4 +39,7 @@ export const TIP_TIERS: TipTierConfig[] = [
   },
 ];
 
+/** @deprecated */
 export const TIP_PRODUCT_IDS = TIP_TIERS.map((t) => t.productId);
+
+export const DONATION_MERCHANT_DISPLAY_NAME = 'Faith & Family';

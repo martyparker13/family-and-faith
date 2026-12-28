@@ -5,13 +5,10 @@ jest.mock('@react-native-async-storage/async-storage', () =>
   require('@react-native-async-storage/async-storage/jest/async-storage-mock')
 );
 
-jest.mock('expo-iap', () => ({
-  useIAP: () => ({
-    connected: false,
-    products: [],
-    fetchProducts: jest.fn(),
-    requestPurchase: jest.fn(),
+jest.mock('@stripe/stripe-react-native', () => ({
+  StripeProvider: ({ children }) => children,
+  useStripe: () => ({
+    initPaymentSheet: jest.fn().mockResolvedValue({ error: undefined }),
+    presentPaymentSheet: jest.fn().mockResolvedValue({ error: undefined }),
   }),
-  finishTransaction: jest.fn(),
-  ErrorCode: { UserCancelled: 'user-cancelled', PurchaseInProgress: 'purchase-in-progress' },
 }));
