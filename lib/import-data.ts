@@ -5,7 +5,14 @@ import { t } from '@/i18n/index';
 import { BACKUP_VERSION, type FamilyBackup } from '@/lib/export-data';
 import type { FavoriteVerse } from '@/store/favorites';
 import type { JournalEntry } from '@/store/journal';
+import { useFavorites } from '@/store/favorites';
+import { useJournal } from '@/store/journal';
+import type { KidQuestion } from '@/store/kid-questions';
+import { useKidQuestions } from '@/store/kid-questions';
 import type { PrayerRequest } from '@/store/prayer-list';
+import { usePrayerList } from '@/store/prayer-list';
+import { useProgress } from '@/store/progress';
+import { useSettings } from '@/store/settings';
 
 export interface MergeResult {
   ok: true;
@@ -112,10 +119,31 @@ function mergeBooleanRecord(
   return { ...local, ...incoming };
 }
 
+function mergeCelebratedMilestones(
+  local: Record<number, string>,
+  incoming: Record<number, string> | undefined
+): Record<number, string> {
+  if (!incoming) return local;
+  return mergeRecordByDay(local, incoming);
+}
+
+function mergeKidQuestions(local: KidQuestion[], incoming: KidQuestion[] | undefined): KidQuestion[] {
+  if (!incoming?.length) return local;
+  const byId = new Map(local.map((q) => [q.id, q]));
+  for (const q of incoming) {
+    const existing = byId.get(q.id);
+    if (!existing || q.dateISO >= existing.dateISO) {
+      byId.set(q.id, q);
+    }
+  }
+  return [...byId.values()].sort((a, b) => b.dateISO.localeCompare(a.dateISO));
+}
+
 export interface LocalStores {
   journal: Record<number, JournalEntry>;
   favorites: FavoriteVerse[];
   prayerList: PrayerRequest[];
+  kidQuestions: KidQuestion[];
   progress: FamilyBackup['progress'];
 }
 
@@ -145,11 +173,40 @@ export function mergeBackupIntoLocal(local: LocalStores, backup: FamilyBackup): 
         local.progress.familyChallengesDone,
         backup.progress.familyChallengesDone ?? {}
       ),
+      familyChallengeNotes: {
+        ...(local.progress.familyChallengeNotes ?? {}),
+        ...(backup.progress.familyChallengeNotes ?? {}),
+      },
+      prayerParticipation: {
+        ...(local.progress.prayerParticipation ?? {}),
+        ...(backup.progress.prayerParticipation ?? {}),
+      },
+      celebratedBookMilestones: {
+        ...(local.progress.celebratedBookMilestones ?? {}),
+        ...(backup.progress.celebratedBookMilestones ?? {}),
+      },
+      celebratedMilestones: mergeCelebratedMilestones(
+        local.progress.celebratedMilestones ?? {},
+        backup.progress.celebratedMilestones
+      ),
     },
     journal: mergeJournal(local.journal, backup.journal ?? {}),
+    kidQuestions: mergeKidQuestions(local.kidQuestions, backup.kidQuestions),
     favorites: mergeFavorites(local.favorites, backup.favorites ?? []),
     prayerList: mergePrayerList(local.prayerList, backup.prayerList ?? []),
   };
+}
+
+/** Apply merged local store snapshot to Zustand (import + sync pull). */
+export function applyMergedFamilyStores(merged: LocalStores, settings?: FamilyBackup['settings']): void {
+  useProgress.getState().applyImportedProgress(merged.progress);
+  useJournal.setState({ entries: merged.journal });
+  useFavorites.setState({ favorites: merged.favorites });
+  usePrayerList.setState({ requests: merged.prayerList });
+  useKidQuestions.setState({ questions: merged.kidQuestions });
+  if (settings) {
+    useSettings.getState().applyImportedSettings(settings);
+  }
 }
 
 /** Route a deep link path to an expo-router href. */

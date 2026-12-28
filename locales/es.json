@@ -721,5 +721,30 @@
     "reading": "lectura",
     "devotional": "devocional",
     "prayer": "oración"
+  },
+  "sync": {
+    "section": "Vincular dispositivos",
+    "description": "Opcional: mantén el diario, el progreso y las oraciones sincronizados en los teléfonos y tabletas de tu familia. Los datos permanecen en tu familia hasta que actives esto.",
+    "createFamily": "Crear enlace familiar",
+    "joinFamily": "Unirse con código",
+    "joinHint": "Introduce el código de invitación del otro dispositivo.",
+    "joinPlaceholder": "FAITH-7K3M",
+    "linkedTitle": "Dispositivos vinculados",
+    "inviteLabel": "Código de invitación",
+    "syncNow": "Sincronizar ahora",
+    "copyCode": "Copiar código",
+    "unlink": "Desvincular este dispositivo",
+    "createdTitle": "Familia creada",
+    "createdMessage": "Comparte el código {{code}} con otro dispositivo; luego pulsa Sincronizar.",
+    "joinedTitle": "Unido a la familia",
+    "joinedMessage": "Pulsa Sincronizar para descargar los datos más recientes.",
+    "successTitle": "Sincronizado",
+    "successMessage": "Los datos familiares están al día en este dispositivo.",
+    "errorTitle": "Problema de sincronización",
+    "errorGeneric": "No se pudo sincronizar. Prueba de nuevo con Wi‑Fi.",
+    "joinCodeRequired": "Introduce un código de invitación.",
+    "copiedTitle": "Copiado",
+    "copiedMessage": "Código copiado al portapapeles.",
+    "lastSynced": "Última sincronización: {{date}}"
   }
 }

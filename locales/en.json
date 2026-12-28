@@ -721,5 +721,30 @@
     "reading": "reading",
     "devotional": "devotional",
     "prayer": "prayer"
+  },
+  "sync": {
+    "section": "Link devices",
+    "description": "Optional: keep journal, progress, and prayers in sync across your family’s phones and tablets. Data stays in your family until you turn this on.",
+    "createFamily": "Create family link",
+    "joinFamily": "Join with invite code",
+    "joinHint": "Enter the invite code from another parent’s device.",
+    "joinPlaceholder": "FAITH-7K3M",
+    "linkedTitle": "Devices linked",
+    "inviteLabel": "Invite code",
+    "syncNow": "Sync now",
+    "copyCode": "Copy invite code",
+    "unlink": "Unlink this device",
+    "createdTitle": "Family created",
+    "createdMessage": "Share invite code {{code}} with another device, then tap Sync now after they join.",
+    "joinedTitle": "Joined family",
+    "joinedMessage": "Tap Sync now to download the latest family data.",
+    "successTitle": "Synced",
+    "successMessage": "Family data is up to date on this device.",
+    "errorTitle": "Sync problem",
+    "errorGeneric": "Could not complete sync. Try again on Wi‑Fi.",
+    "joinCodeRequired": "Enter an invite code.",
+    "copiedTitle": "Copied",
+    "copiedMessage": "Invite code copied to clipboard.",
+    "lastSynced": "Last synced {{date}}"
   }
 }

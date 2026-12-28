@@ -7,6 +7,8 @@ import { t } from '@/i18n/index';
 import { getDevotional, getPlanDay } from '@/lib/content';
 import { percentComplete } from '@/store/progress';
 import type { FavoriteVerse } from '@/store/favorites';
+import type { KidQuestion } from '@/store/kid-questions';
+import { useKidQuestions } from '@/store/kid-questions';
 import { useFavorites } from '@/store/favorites';
 import type { JournalEntry } from '@/store/journal';
 import { useJournal } from '@/store/journal';
@@ -36,9 +38,10 @@ export interface FamilyBackup {
     familyChallengeNotes?: Record<number, { note?: string; photoUri?: string }>;
     prayerParticipation?: Record<number, { taps: number; childIds?: string[] }>;
     celebratedBookMilestones?: Record<string, string>;
+    celebratedMilestones?: Record<number, string>;
   };
   journal: Record<number, JournalEntry>;
-  kidQuestions?: import('@/store/kid-questions').KidQuestion[];
+  kidQuestions?: KidQuestion[];
   favorites: FavoriteVerse[];
   prayerList: PrayerRequest[];
 }
@@ -49,6 +52,7 @@ export interface ExportStores {
     familyChallengeNotes?: Record<number, { note?: string; photoUri?: string }>;
   };
   journal: Record<number, JournalEntry>;
+  kidQuestions: KidQuestion[];
   favorites: FavoriteVerse[];
   prayerList: PrayerRequest[];
 }
@@ -97,17 +101,49 @@ export function buildFamilyBackup(stores: ExportStores): FamilyBackup {
       vacationMode: settings.vacationMode,
       sundayNotes: settings.sundayNotes,
       dismissedDisciplingTips: settings.dismissedDisciplingTips,
+      language: settings.language,
     },
     progress: {
       ...progress,
       familyChallengeNotes: progress.familyChallengeNotes,
       prayerParticipation: progress.prayerParticipation,
       celebratedBookMilestones: progress.celebratedBookMilestones,
+      celebratedMilestones: progress.celebratedMilestones,
     },
     journal,
+    kidQuestions: stores.kidQuestions,
     favorites,
     prayerList,
   };
+}
+
+/** Snapshot every persisted store for backup / cloud sync. */
+export function collectFamilyBackupStores(): ExportStores {
+  const settings = useSettings.getState();
+  const progress = useProgress.getState();
+  return {
+    settings,
+    progress: {
+      completedDays: progress.completedDays,
+      devotionalDays: progress.devotionalDays,
+      prayerDays: progress.prayerDays,
+      practicedWeeks: progress.practicedWeeks,
+      slotCompletions: progress.slotCompletions,
+      familyChallengesDone: progress.familyChallengesDone,
+      familyChallengeNotes: progress.familyChallengeNotes,
+      prayerParticipation: progress.prayerParticipation,
+      celebratedBookMilestones: progress.celebratedBookMilestones,
+      celebratedMilestones: progress.celebratedMilestones,
+    },
+    journal: useJournal.getState().entries,
+    kidQuestions: useKidQuestions.getState().questions,
+    favorites: useFavorites.getState().favorites,
+    prayerList: usePrayerList.getState().requests,
+  };
+}
+
+export function buildFamilyBackupFromStores(): FamilyBackup {
+  return buildFamilyBackup(collectFamilyBackupStores());
 }
 
 /** Markdown keepsake suitable for share/print. */
