@@ -34,7 +34,7 @@ stored in Neon).
 
    | Variable | Purpose |
    |----------|---------|
-   | `NEON_DATABASE_URL` | Pooled Postgres connection string |
+   | `NEON_DATABASE_URL` | Pooled Postgres connection string (same value as `DATABASE_URL` from `neon deploy`) |
    | `SYNC_TOKEN_PEPPER` | Optional secret mixed into device-token hashes |
 
 3. **Expo / EAS** (preview/production env):

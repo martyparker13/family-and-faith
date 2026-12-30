@@ -7,6 +7,8 @@
     "@expo-google-fonts/nunito": "^0.4.2",
     "@expo/ui": "~57.0.21",
     "@expo/vector-icons": "^15.0.2",
+    "@neon/config": "^1.20.2",
+    "@neon/env": "^2.2.3",
     "@neondatabase/serverless": "^0.10.4",
     "@react-native-async-storage/async-storage": "2.2.0",
     "@react-native-community/datetimepicker": "9.1.0",
@@ -61,6 +63,7 @@
     "jest-expo": "~57.0.5",
     "prettier": "^3.8.4",
     "sharp": "^0.35.1",
+    "tsx": "^4.21.0",
     "typescript": "~6.0.3"
   },
   "scripts": {
@@ -73,7 +76,9 @@
     "build:preview": "eas build --profile preview",
     "eas-install": "npm ci",
     "verify:expo-config": "expo config --json",
-    "test": "jest"
+    "test": "jest",
+    "build": "tsc --noEmit && jest --passWithNoTests",
+    "test:sync-e2e": "tsx scripts/verify-neon-sync.ts"
   },
   "private": true,
   "jest": {
