@@ -78,6 +78,7 @@
     "verify:expo-config": "expo config --json",
     "test": "jest",
     "build": "tsc --noEmit && jest --passWithNoTests",
+    "vercel-build": "tsc --noEmit && jest --passWithNoTests",
     "test:sync-e2e": "tsx scripts/verify-neon-sync.ts"
   },
   "private": true,
