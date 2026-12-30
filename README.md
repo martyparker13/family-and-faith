@@ -136,6 +136,8 @@ chapters, fill-in-the-blank presence, …) before writing.
 
 Server routes live under `api/sync/` and use Neon (`NEON_DATABASE_URL` on
 Vercel; locally `neon deploy` writes `DATABASE_URL` — see `.env.example`).
+Vercel runs `npm run vercel-build` (TypeScript + Jest) and deploys a minimal
+`public/` placeholder alongside `api/` serverless routes.
 The app shows **Link devices** in Settings only when
 `EXPO_PUBLIC_SYNC_API_URL` (or the donations API URL) is configured.
 
