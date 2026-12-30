@@ -63,6 +63,7 @@ interface ProgressState {
     prayerParticipation?: Record<number, { taps: number; childIds?: string[] }>;
     familyChallengeNotes?: Record<number, { note?: string; photoUri?: string }>;
     celebratedBookMilestones?: Record<string, string>;
+    celebratedMilestones?: Record<number, string>;
   }) => void;
 }
 
@@ -233,6 +234,8 @@ export const useProgress = create<ProgressState>()(
           familyChallengeNotes: partial.familyChallengeNotes ?? state.familyChallengeNotes,
           celebratedBookMilestones:
             partial.celebratedBookMilestones ?? state.celebratedBookMilestones,
+          celebratedMilestones:
+            partial.celebratedMilestones ?? state.celebratedMilestones,
         })),
     }),
     {

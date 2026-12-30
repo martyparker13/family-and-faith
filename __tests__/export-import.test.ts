@@ -52,6 +52,7 @@ const baseStores = {
     familyChallengesDone: { 1: true },
   },
   journal: {},
+  kidQuestions: [],
   favorites: [],
   prayerList: [],
 };
@@ -91,6 +92,7 @@ describe('mergeBackupIntoLocal', () => {
     const merged = mergeBackupIntoLocal(
       {
         journal: {},
+        kidQuestions: [],
         favorites: [],
         prayerList: [],
         progress: {

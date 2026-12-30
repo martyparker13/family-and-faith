@@ -5,6 +5,7 @@
  */
 import { useFavorites } from '@/store/favorites';
 import { useJournal } from '@/store/journal';
+import { useKidQuestions } from '@/store/kid-questions';
 import { usePrayerList } from '@/store/prayer-list';
 import { useProgress } from '@/store/progress';
 import { useSettings } from '@/store/settings';
@@ -15,6 +16,7 @@ const PERSISTED_STORES = [
   useJournal,
   useFavorites,
   usePrayerList,
+  useKidQuestions,
 ] as const;
 
 const HYDRATION_TIMEOUT_MS = 8_000;

@@ -20,6 +20,7 @@ import { Card } from '@/components/Card';
 import { Screen } from '@/components/Screen';
 import { SectionLabel } from '@/components/SectionLabel';
 import { TextSizeControl } from '@/components/TextSizeControl';
+import { DeviceSyncSection } from '@/components/DeviceSyncSection';
 import { SupportDeveloperSection } from '@/components/SupportDeveloperSection';
 import { VacationModeCard } from '@/components/VacationModeCard';
 import { useTranslation } from '@/i18n/context';
@@ -29,10 +30,15 @@ import { clearBibleCache } from '@/lib/bible';
 import { currentPlanDay, todayISO } from '@/lib/dates';
 import {
   buildFamilyBackup,
+  collectFamilyBackupStores,
   exportYearKeepsake,
   shareFamilyDataExport,
 } from '@/lib/export-data';
-import { mergeBackupIntoLocal, parseFamilyBackup } from '@/lib/import-data';
+import {
+  applyMergedFamilyStores,
+  mergeBackupIntoLocal,
+  parseFamilyBackup,
+} from '@/lib/import-data';
 import { requestNotificationPermission, scheduleRhythmReminders } from '@/lib/notifications';
 import { prefetchDays, type PrefetchResult } from '@/lib/prefetch';
 import {
@@ -45,6 +51,7 @@ import {
 import { useTheme } from '@/lib/theme-context';
 import { useFavorites } from '@/store/favorites';
 import { useJournal } from '@/store/journal';
+import { useKidQuestions } from '@/store/kid-questions';
 import { usePrayerList } from '@/store/prayer-list';
 import { useProgress } from '@/store/progress';
 import {
@@ -136,46 +143,14 @@ export default function SettingsScreen() {
   };
 
   const exportBackup = async () => {
-    const backup = buildFamilyBackup({
-      settings: useSettings.getState(),
-      progress: {
-        completedDays: useProgress.getState().completedDays,
-        devotionalDays: useProgress.getState().devotionalDays,
-        prayerDays: useProgress.getState().prayerDays,
-        practicedWeeks: useProgress.getState().practicedWeeks,
-        slotCompletions: useProgress.getState().slotCompletions,
-        familyChallengesDone: useProgress.getState().familyChallengesDone,
-        familyChallengeNotes: useProgress.getState().familyChallengeNotes,
-        prayerParticipation: useProgress.getState().prayerParticipation,
-        celebratedBookMilestones: useProgress.getState().celebratedBookMilestones,
-      },
-      journal: useJournal.getState().entries,
-      favorites: useFavorites.getState().favorites,
-      prayerList: usePrayerList.getState().requests,
-    });
+    const backup = buildFamilyBackup(collectFamilyBackupStores());
     const json = JSON.stringify(backup, null, 2);
     await Clipboard.setStringAsync(json);
     Alert.alert(t('alerts.backupCopiedTitle'), t('alerts.backupCopiedMessage'));
   };
 
   const exportKeepsake = async () => {
-    const md = exportYearKeepsake({
-      settings: useSettings.getState(),
-      progress: {
-        completedDays: useProgress.getState().completedDays,
-        devotionalDays: useProgress.getState().devotionalDays,
-        prayerDays: useProgress.getState().prayerDays,
-        practicedWeeks: useProgress.getState().practicedWeeks,
-        slotCompletions: useProgress.getState().slotCompletions,
-        familyChallengesDone: useProgress.getState().familyChallengesDone,
-        familyChallengeNotes: useProgress.getState().familyChallengeNotes,
-        prayerParticipation: useProgress.getState().prayerParticipation,
-        celebratedBookMilestones: useProgress.getState().celebratedBookMilestones,
-      },
-      journal: useJournal.getState().entries,
-      favorites: useFavorites.getState().favorites,
-      prayerList: usePrayerList.getState().requests,
-    });
+    const md = exportYearKeepsake(collectFamilyBackupStores());
     await Clipboard.setStringAsync(md);
     Alert.alert(t('alerts.keepsakeCopiedTitle'), t('alerts.keepsakeCopiedMessage'));
   };
@@ -189,6 +164,7 @@ export default function SettingsScreen() {
     const merged = mergeBackupIntoLocal(
       {
         journal: useJournal.getState().entries,
+        kidQuestions: useKidQuestions.getState().questions,
         favorites: useFavorites.getState().favorites,
         prayerList: usePrayerList.getState().requests,
         progress: {
@@ -201,17 +177,12 @@ export default function SettingsScreen() {
           familyChallengeNotes: useProgress.getState().familyChallengeNotes,
           prayerParticipation: useProgress.getState().prayerParticipation,
           celebratedBookMilestones: useProgress.getState().celebratedBookMilestones,
+          celebratedMilestones: useProgress.getState().celebratedMilestones,
         },
       },
       result.backup
     );
-    useProgress.getState().applyImportedProgress(merged.progress);
-    useJournal.setState({ entries: merged.journal });
-    useFavorites.setState({ favorites: merged.favorites });
-    usePrayerList.setState({ requests: merged.prayerList });
-    if (result.backup.settings) {
-      useSettings.getState().applyImportedSettings(result.backup.settings);
-    }
+    applyMergedFamilyStores(merged, result.backup.settings);
     setImportVisible(false);
     setImportText('');
     Alert.alert(t('alerts.importCompleteTitle'), t('alerts.importCompleteMessage'));
@@ -392,6 +363,8 @@ export default function SettingsScreen() {
         selectedIndex={settings.seasonalOverlaysEnabled ? 0 : 1}
         onSelect={(i) => settings.setSeasonalOverlaysEnabled(i === 0)}
       />
+
+      <DeviceSyncSection />
 
       <SectionLabel>{t('settings.backupKeepsake')}</SectionLabel>
       <View style={{ gap: theme.spacing.md }}>
