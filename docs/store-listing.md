@@ -9,9 +9,11 @@ Console. Character limits are noted where the stores enforce them.
 
 **App name:** Faith & Family
 **Category:** Lifestyle (primary) · Reference (secondary, iOS only)
-**Privacy policy URL:** host `docs/privacy.html` and paste its URL
-(GitHub Pages: repo Settings → Pages → deploy from `/docs` folder, then the
-URL is `https://<username>.github.io/<repo>/privacy.html`)
+**Privacy policy URL:** `https://faithnfamily.vercel.app/privacy.html`
+
+**Support URL (Play / contact):** `https://faithnfamily.vercel.app/support.html`
+
+(Canonical HTML lives in `docs/`; Vercel copies it on deploy — see `docs/README.md`.)
 
 ---
 

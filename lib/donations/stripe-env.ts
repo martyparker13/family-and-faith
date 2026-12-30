@@ -4,7 +4,7 @@ export function getStripePublishableKey(): string | undefined {
   return key && key.length > 0 ? key : undefined;
 }
 
-/** HTTPS base for Vercel donation API, e.g. https://faith-and-faith-donations.vercel.app */
+/** HTTPS base for Vercel donation API, e.g. https://faithnfamily.vercel.app */
 export function getDonationsApiBaseUrl(): string | undefined {
   const url = process.env.EXPO_PUBLIC_DONATIONS_API_URL;
   if (!url) return undefined;
