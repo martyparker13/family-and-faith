@@ -33,6 +33,7 @@ yarn-error.*
 *.pem
 
 # local env files
+.env
 .env*.local
 
 # typescript
@@ -44,3 +45,4 @@ example
 /ios
 /android
 scripts/.spanish-content-checkpoint.json
+.neon

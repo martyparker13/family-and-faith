@@ -135,8 +135,13 @@ chapters, fill-in-the-blank presence, …) before writing.
 ## Optional Link devices sync
 
 Server routes live under `api/sync/` and use Neon (`NEON_DATABASE_URL` on
-Vercel). The app shows **Link devices** in Settings only when
+Vercel; locally `neon deploy` writes `DATABASE_URL` — see `.env.example`).
+The app shows **Link devices** in Settings only when
 `EXPO_PUBLIC_SYNC_API_URL` (or the donations API URL) is configured.
+
+Local Neon: `neon init` → `neon deploy` (populates `.env.local`). Run the SQL in
+`api/sync/migrations/001_init.sql` once on the branch. `npm run test:sync-e2e`
+smoke-tests `POST /api/sync/family/create` logic against the database.
 
 Operator checklist: `docs/device-sync.md`.
 
