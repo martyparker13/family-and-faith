@@ -147,6 +147,25 @@ smoke-tests `POST /api/sync/family/create` logic against the database.
 
 Operator checklist: `docs/device-sync.md`.
 
+## Vercel hosting (API + static pages)
+
+Production deployment: **https://faithnfamily.vercel.app**
+
+| What | Where |
+| --- | --- |
+| Privacy & support HTML (canonical) | `docs/privacy.html`, `docs/support.html` |
+| Served on Vercel | `/privacy.html`, `/support.html` (copied in `npm run vercel-build`) |
+| API routes | `api/` → `/api/*` (sync, donations, Stripe webhook) |
+| Site root | `public/index.html` |
+
+Set `EXPO_PUBLIC_SYNC_API_URL` and `EXPO_PUBLIC_DONATIONS_API_URL` to
+`https://faithnfamily.vercel.app` (no trailing slash) for production builds.
+
+**GitHub Pages:** If the repo previously published from `/docs`, disable it in
+**Settings → Pages** so store listings and redirects use Vercel only. Old
+GitHub Pages paths like `/family-and-faith/privacy.html` redirect to the new
+URLs via `vercel.json`.
+
 ## Bible text at runtime
 
 The daily reading screen fetches chapter text from bible-api.com (WEB, one

@@ -46,3 +46,7 @@ example
 /android
 scripts/.spanish-content-checkpoint.json
 .neon
+
+# Copied from docs/ during npm run vercel-build
+public/privacy.html
+public/support.html

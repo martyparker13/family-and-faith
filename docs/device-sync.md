@@ -41,7 +41,7 @@ stored in Neon).
 
    | Variable | Purpose |
    |----------|---------|
-   | `EXPO_PUBLIC_SYNC_API_URL` | `https://your-deployment.vercel.app` |
+   | `EXPO_PUBLIC_SYNC_API_URL` | `https://faithnfamily.vercel.app` |
    | | If unset, falls back to `EXPO_PUBLIC_DONATIONS_API_URL` |
 
 4. **Smoke test** after deploy:
