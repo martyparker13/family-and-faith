@@ -306,7 +306,13 @@
     "prayerListHint": "Requests and answered prayers",
     "kidQuestions": "Kid Questions",
     "kidQuestionsHint": "Questions children wondered during reading",
-    "supportAppLink": "Donate or support the app"
+    "supportAppLink": "Donate or support the app",
+    "donatePrompt": {
+      "title": "Faith & Family stays free",
+      "body": "No ads, no paywall, and no account required. If this daily rhythm has been a blessing in your home, you can leave an optional one-time thank-you. It never unlocks features — it simply helps cover time and hosting so the app can stay free for every family.",
+      "cta": "Support the app",
+      "dismiss": "Not now"
+    }
   },
   "plan": {
     "title": "Reading Plan"
