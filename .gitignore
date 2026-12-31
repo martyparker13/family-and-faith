@@ -50,3 +50,4 @@ scripts/.spanish-content-checkpoint.json
 # Copied from docs/ during npm run vercel-build
 public/privacy.html
 public/support.html
+public/terms.html

@@ -22,8 +22,8 @@ describe('donations config', () => {
     process.env.EXPO_PUBLIC_DONATIONS_API_URL = originalApi;
   });
 
-  it('uses forge faith support email', () => {
-    expect(SUPPORT_EMAIL).toBe('contact@forgefaithmedia.com');
+  it('uses official support contact email', () => {
+    expect(SUPPORT_EMAIL).toBe('contact@colossians323.co');
   });
 
   it('keeps deprecated IAP SKUs unique', () => {

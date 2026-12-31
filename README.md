@@ -153,8 +153,8 @@ Production deployment: **https://faithnfamily.vercel.app**
 
 | What | Where |
 | --- | --- |
-| Privacy & support HTML (canonical) | `docs/privacy.html`, `docs/support.html` |
-| Served on Vercel | `/privacy.html`, `/support.html` (copied in `npm run vercel-build`) |
+| Privacy, terms & support HTML (canonical) | `docs/privacy.html`, `docs/terms.html`, `docs/support.html` |
+| Served on Vercel | `/privacy.html`, `/terms.html`, `/support.html` (copied in `npm run vercel-build`) |
 | API routes | `api/` → `/api/*` (sync, donations, Stripe webhook) |
 | Site root | `public/index.html` |
 

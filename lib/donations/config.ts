@@ -3,7 +3,7 @@
  * Stripe Payment Sheet is the primary path; legacy store SKUs are deprecated.
  */
 
-export const SUPPORT_EMAIL = 'contact@forgefaithmedia.com';
+export const SUPPORT_EMAIL = 'contact@colossians323.co';
 
 /** Optional hosted page (e.g. support.html); not used for in-app Stripe checkout. */
 export const EXTERNAL_DONATE_URL: string | null = null;
