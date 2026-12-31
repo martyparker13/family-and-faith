@@ -2,7 +2,7 @@
  * Import family backup with merge-keep-newer strategy.
  */
 import { t } from '@/i18n/index';
-import { BACKUP_VERSION, type FamilyBackup } from '@/lib/export-data';
+import { BACKUP_VERSION, type FamilyBackup } from '@/lib/family-backup-types';
 import type { FavoriteVerse } from '@/store/favorites';
 import type { JournalEntry } from '@/store/journal';
 import { useFavorites } from '@/store/favorites';

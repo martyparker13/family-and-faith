@@ -1,6 +1,11 @@
-import type { FamilyBackup } from '../../lib/export-data';
+import type { FamilyBackup } from '../../lib/family-backup-types';
 
 import { getSql } from './neon';
+
+function toIsoTimestamp(value: Date | string): string {
+  if (value instanceof Date) return value.toISOString();
+  return new Date(value).toISOString();
+}
 import { hashDeviceToken, newDeviceToken, newInviteCode, normalizeInviteCode, sha256Hex } from './sync-tokens';
 
 export type DeviceAuth = {
@@ -117,7 +122,7 @@ export async function getFamilySyncState(familyId: string): Promise<{
   return {
     revision: Number(row.revision),
     backupVersion: row.backup_version,
-    updatedAt: row.updated_at.toISOString(),
+    updatedAt: toIsoTimestamp(row.updated_at),
     backup: hasData ? (payload as unknown as FamilyBackup) : null,
   };
 }
@@ -154,7 +159,7 @@ export async function putFamilySyncState(opts: {
     return {
       ok: true,
       revision: Number(row.revision),
-      updatedAt: row.updated_at.toISOString(),
+      updatedAt: toIsoTimestamp(row.updated_at),
     };
   }
 
