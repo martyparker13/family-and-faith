@@ -11,6 +11,8 @@ Console. Character limits are noted where the stores enforce them.
 **Category:** Lifestyle (primary) · Reference (secondary, iOS only)
 **Privacy policy URL:** `https://faithnfamily.vercel.app/privacy.html`
 
+**Terms of Service URL (Play trader status):** `https://faithnfamily.vercel.app/terms.html`
+
 **Support URL (Play / contact):** `https://faithnfamily.vercel.app/support.html`
 
 (Canonical HTML lives in `docs/`; Vercel copies it on deploy — see `docs/README.md`.)

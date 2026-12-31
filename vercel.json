@@ -15,6 +15,11 @@
       "permanent": true
     },
     {
+      "source": "/family-and-faith/terms.html",
+      "destination": "/terms.html",
+      "permanent": true
+    },
+    {
       "source": "/family-and-faith",
       "destination": "/",
       "permanent": true
