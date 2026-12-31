@@ -3,58 +3,456 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Faith &amp; Family</title>
+    <title>Faith &amp; Family — Family devotional app</title>
+    <meta
+      name="description"
+      content="Three daily moments — morning reading, dinner talk, bedtime prayer. A gentle rhythm that helps parents lead, not just read aloud. Free, no ads, private by design."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://faithnfamily.vercel.app/" />
+    <meta property="og:title" content="Faith &amp; Family" />
+    <meta
+      property="og:description"
+      content="Morning reading, dinner talk, bedtime prayer — disciple your kids through a simple daily rhythm. Free, no ads, private."
+    />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Faith &amp; Family" />
+    <meta
+      name="twitter:description"
+      content="Morning reading, dinner talk, bedtime prayer — a family devotional built for conversation."
+    />
     <style>
+      :root {
+        --cream: #fbf5e9;
+        --ink: #3d3225;
+        --muted: #85765f;
+        --gold: #a47a2a;
+        --gold-light: #d4b46a;
+        --accent: #5e87a8;
+        --card: #fff9ef;
+        --border: rgba(164, 122, 42, 0.22);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
       body {
+        margin: 0;
         font-family: Georgia, 'Times New Roman', serif;
-        background: #fbf5e9;
-        color: #3d3225;
-        max-width: 680px;
-        margin: 0 auto;
-        padding: 48px 24px;
-        line-height: 1.6;
+        background: var(--cream);
+        color: var(--ink);
+        line-height: 1.65;
       }
-      h1 {
-        font-size: 1.9rem;
-        margin-bottom: 0.25rem;
-      }
+
       a {
-        color: #5e87a8;
+        color: var(--accent);
       }
-      ul {
-        padding-left: 1.25rem;
+
+      .wrap {
+        max-width: 920px;
+        margin: 0 auto;
+        padding: 0 24px;
       }
-      code {
-        font-size: 0.95em;
+
+      header {
+        padding: 32px 0 16px;
+        text-align: center;
+      }
+
+      .brand {
+        font-size: clamp(1.75rem, 4vw, 2.25rem);
+        font-weight: normal;
+        margin: 0;
+        letter-spacing: 0.02em;
+      }
+
+      .brand span {
+        color: var(--gold);
+      }
+
+      .hero {
+        text-align: center;
+        padding: 24px 0 40px;
+      }
+
+      .hero-lead {
+        font-size: clamp(1.15rem, 2.8vw, 1.45rem);
+        max-width: 36em;
+        margin: 0 auto 20px;
+      }
+
+      .hero-sub {
+        color: var(--muted);
+        max-width: 34em;
+        margin: 0 auto 28px;
+        font-size: 1.05rem;
+      }
+
+      .pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+        margin-bottom: 36px;
+      }
+
+      .pill {
+        font-size: 0.9rem;
+        padding: 6px 14px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: var(--card);
+        color: var(--gold);
+      }
+
+      .store-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        justify-content: center;
+        align-items: stretch;
+      }
+
+      .store-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: min(100%, 220px);
+        padding: 14px 22px;
+        border-radius: 12px;
+        text-decoration: none;
+        font-size: 0.95rem;
+        font-weight: bold;
+        border: 2px solid var(--ink);
+        background: var(--ink);
+        color: var(--cream);
+        transition: background 0.15s, color 0.15s, border-color 0.15s;
+      }
+
+      .store-btn:hover {
+        background: var(--gold);
+        border-color: var(--gold);
+        color: #fff;
+      }
+
+      .store-btn--secondary {
+        background: transparent;
+        color: var(--ink);
+      }
+
+      .store-btn--secondary:hover {
+        background: var(--ink);
+        color: var(--cream);
+        border-color: var(--ink);
+      }
+
+      .store-btn--placeholder {
+        opacity: 0.72;
+        cursor: not-allowed;
+        border-style: dashed;
+      }
+
+      .store-btn small {
+        display: block;
+        font-weight: normal;
+        font-size: 0.75rem;
+        opacity: 0.85;
+        margin-bottom: 2px;
+      }
+
+      section {
+        padding: 40px 0;
+        border-top: 1px solid var(--border);
+      }
+
+      h2 {
+        font-size: 1.35rem;
+        font-weight: normal;
+        color: var(--gold);
+        margin: 0 0 20px;
+        text-align: center;
+      }
+
+      .rhythm-grid {
+        display: grid;
+        gap: 16px;
+        grid-template-columns: 1fr;
+      }
+
+      @media (min-width: 640px) {
+        .rhythm-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+
+      .rhythm-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 20px 18px;
+        text-align: center;
+      }
+
+      .rhythm-card strong {
+        display: block;
+        color: var(--gold);
+        margin-bottom: 8px;
+        font-size: 1.05rem;
+      }
+
+      .features {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 12px 24px;
+      }
+
+      @media (min-width: 600px) {
+        .features {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      .features li {
+        padding-left: 1.35em;
+        position: relative;
+      }
+
+      .features li::before {
+        content: '✦';
+        position: absolute;
+        left: 0;
+        color: var(--gold-light);
+        font-size: 0.85em;
+      }
+
+      .cta-block {
+        text-align: center;
+        background: linear-gradient(
+          180deg,
+          transparent,
+          rgba(164, 122, 42, 0.08)
+        );
+        border-top: none;
+        padding-bottom: 56px;
+      }
+
+      .cta-block p {
+        max-width: 28em;
+        margin: 0 auto 24px;
+        color: var(--muted);
+      }
+
+      footer {
+        border-top: 1px solid var(--border);
+        padding: 28px 0 40px;
+        text-align: center;
+        font-size: 0.95rem;
+        color: var(--muted);
+      }
+
+      footer nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 20px;
+        justify-content: center;
+        margin-bottom: 12px;
+      }
+
+      footer nav a {
+        text-decoration: none;
+      }
+
+      footer nav a:hover {
+        text-decoration: underline;
       }
     </style>
   </head>
   <body>
-    <main>
-      <h1>Faith &amp; Family</h1>
-      <p>
-        Backend and legal pages for the Faith &amp; Family family devotional app.
-      </p>
+    <!--
+      STORE_LINKS — paste live App Store / Play URLs here (also mirrored in STORE_LINKS below).
+      appStore:   (placeholder — add https://apps.apple.com/app/id… when live)
+      googlePlay: https://play.google.com/store/apps/details?id=com.C323.faithandfamily
+    -->
+    <script>
+      var STORE_LINKS = {
+        appStore: '',
+        googlePlay:
+          'https://play.google.com/store/apps/details?id=com.C323.faithandfamily',
+      };
+    </script>
 
-      <h2>Legal &amp; support</h2>
-      <ul>
-        <li><a href="/privacy.html">Privacy Policy</a></li>
-        <li><a href="/terms.html">Terms of Service</a></li>
-        <li><a href="/support.html">Support</a></li>
-      </ul>
+    <div class="wrap">
+      <header>
+        <h1 class="brand">Faith &amp; <span>Family</span></h1>
+      </header>
 
-      <h2>API</h2>
-      <p>
-        Sync and donation endpoints are serverless routes under
-        <code>/api/</code> (for example
-        <code>/api/sync/family/create</code>,
-        <code>/api/donations/checkout</code>). Configure the mobile app with
-        <code>EXPO_PUBLIC_SYNC_API_URL</code> and related env vars pointing at
-        this deployment — see
-        <a href="https://github.com/martyparker13/family-and-faith/blob/main/docs/device-sync.md"
-          >device sync docs</a
-        >.
-      </p>
-    </main>
+      <main>
+        <section class="hero" aria-labelledby="hero-heading">
+          <p id="hero-heading" class="hero-lead">
+            Grow closer to God together through morning reading, dinner talk, and
+            bedtime prayer.
+          </p>
+          <p class="hero-sub">
+            Three reminders, three moments, one year through the whole Bible. A
+            gentle rhythm that helps parents <em>lead</em>, not just read aloud.
+            Start any day — free, with no ads and no tracking.
+          </p>
+          <div class="pills" aria-label="Highlights">
+            <span class="pill">Free</span>
+            <span class="pill">No ads</span>
+            <span class="pill">Private by design</span>
+            <span class="pill">No account required</span>
+          </div>
+          <div class="store-row">
+            <a
+              id="cta-app-store-hero"
+              class="store-btn store-btn--secondary"
+              href="#"
+              rel="noopener noreferrer"
+            >
+              <span>
+                <small>Download on the</small>
+                App Store
+              </span>
+            </a>
+            <a
+              id="cta-google-play-hero"
+              class="store-btn"
+              href="#"
+              rel="noopener noreferrer"
+            >
+              <span>
+                <small>Get it on</small>
+                Google Play
+              </span>
+            </a>
+          </div>
+        </section>
+
+        <section aria-labelledby="rhythm-heading">
+          <h2 id="rhythm-heading">Your daily rhythm</h2>
+          <div class="rhythm-grid">
+            <article class="rhythm-card">
+              <strong>Morning</strong>
+              Reading and memory verse — guided flows walk parents through each
+              slot with teaching points kids can grasp.
+            </article>
+            <article class="rhythm-card">
+              <strong>Dinner</strong>
+              Conversation starters with tiered questions, parent prep cards,
+              and age-matched discussion — one takeaway per day.
+            </article>
+            <article class="rhythm-card">
+              <strong>Bedtime</strong>
+              Family prayer with fill-in-the-blank moments — end the day
+              anchored in Scripture together.
+            </article>
+          </div>
+        </section>
+
+        <section aria-labelledby="features-heading">
+          <h2 id="features-heading">Built for real family life</h2>
+          <ul class="features">
+            <li>
+              One year through the whole Bible — OT + NT/Psalms paired each day
+            </li>
+            <li>365 devotionals designed for conversation, not lecturing</li>
+            <li>Per-slot streaks that celebrate showing up, not checkbox anxiety</li>
+            <li>Prayer list, Scripture guidance, and a family journal keepsake</li>
+            <li>Read-aloud narration, offline reading, light and dark mode</li>
+            <li>
+              Sunday weekly recap — readings, themes, journal, answered prayers
+            </li>
+          </ul>
+        </section>
+
+        <section class="cta-block" aria-labelledby="download-heading">
+          <h2 id="download-heading">Download Faith &amp; Family</h2>
+          <p>
+            Available for iPhone, iPad, and Android. Your family&apos;s spiritual
+            life stays on your devices — private, ad-free, and yours.
+          </p>
+          <div class="store-row">
+            <a
+              id="cta-app-store-footer"
+              class="store-btn store-btn--secondary"
+              href="#"
+              rel="noopener noreferrer"
+            >
+              <span>
+                <small>Download on the</small>
+                App Store
+              </span>
+            </a>
+            <a
+              id="cta-google-play-footer"
+              class="store-btn"
+              href="#"
+              rel="noopener noreferrer"
+            >
+              <span>
+                <small>Get it on</small>
+                Google Play
+              </span>
+            </a>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <nav aria-label="Legal and support">
+          <a href="/privacy.html">Privacy</a>
+          <a href="/terms.html">Terms of Service</a>
+          <a href="/support.html">Support</a>
+        </nav>
+        <p>
+          Questions?
+          <a href="mailto:contact@colossians323.co">contact@colossians323.co</a>
+        </p>
+        <p>© Faith &amp; Family</p>
+      </footer>
+    </div>
+
+    <script>
+      (function applyStoreLinks() {
+        var links = window.STORE_LINKS || {};
+        var appStore = (links.appStore || '').trim();
+        var googlePlay = (links.googlePlay || '').trim();
+        var appIds = ['cta-app-store-hero', 'cta-app-store-footer'];
+        var playIds = ['cta-google-play-hero', 'cta-google-play-footer'];
+
+        function setButtons(ids, url, placeholderLabel) {
+          ids.forEach(function (id) {
+            var el = document.getElementById(id);
+            if (!el) return;
+            if (url) {
+              el.href = url;
+              el.removeAttribute('aria-disabled');
+              el.classList.remove('store-btn--placeholder');
+            } else {
+              el.href = '#';
+              el.setAttribute('aria-disabled', 'true');
+              el.classList.add('store-btn--placeholder');
+              el.title = placeholderLabel;
+              el.addEventListener('click', function (e) {
+                e.preventDefault();
+              });
+            }
+          });
+        }
+
+        setButtons(
+          appIds,
+          appStore,
+          'App Store link coming soon — set STORE_LINKS.appStore in index.html'
+        );
+        setButtons(playIds, googlePlay, 'Google Play link not configured');
+      })();
+    </script>
   </body>
 </html>
