@@ -1,6 +1,9 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 
-import { BACKUP_VERSION, type FamilyBackup } from '../../lib/export-data';
+import {
+  type FamilyBackup,
+  isSupportedBackupVersion,
+} from '../../lib/family-backup-types';
 
 import {
   authenticateDevice,
@@ -53,7 +56,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     if (!backup || typeof backup !== 'object') {
       return res.status(400).json({ error: 'backup is required' });
     }
-    if (backup.version !== BACKUP_VERSION && backup.version !== 1) {
+    if (!isSupportedBackupVersion(backup.version)) {
       return res.status(400).json({ error: 'Unsupported backup version' });
     }
     const expectedRevision =

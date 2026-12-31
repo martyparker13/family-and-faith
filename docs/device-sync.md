@@ -14,7 +14,7 @@ rules as sync.
 |-------|----------|
 | Client UI | Settings → Link devices (`components/DeviceSyncSection.tsx`) |
 | Local link state | `store/sync.ts` (`ff-sync-link`) |
-| Backup shape | `lib/export-data.ts` (`BACKUP_VERSION = 2`) |
+| Backup shape | `lib/family-backup-types.ts` (`BACKUP_VERSION = 2`; client re-exports via `lib/export-data.ts`) |
 | Merge | `lib/import-data.ts` (`mergeBackupIntoLocal`) |
 | Pull/push | `lib/sync/run-sync.ts` |
 | API | `api/sync/family/create`, `join`, `state` |

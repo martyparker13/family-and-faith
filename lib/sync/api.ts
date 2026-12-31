@@ -1,4 +1,4 @@
-import type { FamilyBackup } from '@/lib/export-data';
+import type { FamilyBackup } from '@/lib/family-backup-types';
 import { getSyncApiBaseUrl } from '@/lib/sync/config';
 
 export class SyncApiError extends Error {
@@ -25,8 +25,20 @@ export type SyncStateResponse = {
 };
 
 async function parseError(response: Response): Promise<string> {
-  const payload = (await response.json().catch(() => ({}))) as { error?: string };
-  return payload.error ?? 'Sync request failed';
+  const text = await response.text().catch(() => '');
+  if (text) {
+    try {
+      const payload = JSON.parse(text) as { error?: string };
+      if (payload.error) return payload.error;
+    } catch {
+      if (text.includes('FUNCTION_INVOCATION_FAILED')) {
+        return 'Sync server error. Try again in a few minutes.';
+      }
+      const snippet = text.trim().split('\n')[0]?.slice(0, 160);
+      if (snippet) return snippet;
+    }
+  }
+  return `Sync request failed (${response.status})`;
 }
 
 function baseUrlOrThrow(): string {

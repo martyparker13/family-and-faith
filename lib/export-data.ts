@@ -18,33 +18,12 @@ import { useProgress } from '@/store/progress';
 import type { SettingsState } from '@/store/settings';
 import { useSettings } from '@/store/settings';
 
-export const BACKUP_VERSION = 2;
-
-export interface FamilyBackup {
-  version: number;
-  exportedAt: string;
-  settings: Partial<SettingsState>;
-  progress: {
-    completedDays: Record<number, string>;
-    devotionalDays: Record<number, string>;
-    prayerDays: Record<number, string>;
-    practicedWeeks: Record<number, string>;
-    slotCompletions: {
-      morning: Record<number, string>;
-      dinner: Record<number, string>;
-      bedtime: Record<number, string>;
-    };
-    familyChallengesDone: Record<number, boolean>;
-    familyChallengeNotes?: Record<number, { note?: string; photoUri?: string }>;
-    prayerParticipation?: Record<number, { taps: number; childIds?: string[] }>;
-    celebratedBookMilestones?: Record<string, string>;
-    celebratedMilestones?: Record<number, string>;
-  };
-  journal: Record<number, JournalEntry>;
-  kidQuestions?: KidQuestion[];
-  favorites: FavoriteVerse[];
-  prayerList: PrayerRequest[];
-}
+export {
+  BACKUP_VERSION,
+  type FamilyBackup,
+  type FamilyBackupProgress,
+} from '@/lib/family-backup-types';
+import { BACKUP_VERSION, type FamilyBackup } from '@/lib/family-backup-types';
 
 export interface ExportStores {
   settings: SettingsState;
