@@ -11,3 +11,6 @@ Vercel serves them from the site root (`/privacy.html`, `/terms.html`, `/support
 do not edit duplicates under `public/` (they are generated and gitignored).
 
 Production site: [https://faithnfamily.vercel.app](https://faithnfamily.vercel.app)
+
+**Homepage:** marketing landing in `public/index.html` (edit store URLs in the
+`STORE_LINKS` block at the top of the file; not copied from `docs/`).
