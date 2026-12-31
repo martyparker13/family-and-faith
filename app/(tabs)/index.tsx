@@ -10,7 +10,7 @@ import { Card } from '@/components/Card';
 import { ExpandableCard } from '@/components/ExpandableCard';
 import { BookMilestoneBadge } from '@/components/BookMilestoneBadge';
 import { DisciplingTipBanner } from '@/components/DisciplingTipBanner';
-import { HomeDonateLink } from '@/components/HomeDonateLink';
+import { TodayDonatePrompt } from '@/components/TodayDonatePrompt';
 import { MemoryVersePractice } from '@/components/MemoryVersePractice';
 import { ProactiveGuidanceCard } from '@/components/ProactiveGuidanceCard';
 import { ProgressBar } from '@/components/ProgressBar';
@@ -108,6 +108,7 @@ export default function TodayScreen() {
 
   return (
     <Screen contentStyle={{ paddingTop: insets.top + theme.spacing.lg }}>
+      <TodayDonatePrompt />
       <View
         style={{
           flexDirection: 'row',
@@ -126,7 +127,6 @@ export default function TodayScreen() {
           <AppText variant="small" color={theme.colors.goldDeep} semiBold scaled={false}>
             {t('common.dayOf365', { day })}
           </AppText>
-          <HomeDonateLink />
         </View>
         <StreakBadge streak={streak} frozen={onVacation} />
       </View>

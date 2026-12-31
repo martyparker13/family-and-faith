@@ -3,6 +3,7 @@
  * AsyncStorage before the main UI mounts — avoids flash of empty progress,
  * journal entries, favorites, or prayer requests on cold start.
  */
+import { useDonatePrompt } from '@/store/donate-prompt';
 import { useFavorites } from '@/store/favorites';
 import { useJournal } from '@/store/journal';
 import { useKidQuestions } from '@/store/kid-questions';
@@ -11,6 +12,7 @@ import { useProgress } from '@/store/progress';
 import { useSettings } from '@/store/settings';
 
 const PERSISTED_STORES = [
+  useDonatePrompt,
   useSettings,
   useProgress,
   useJournal,

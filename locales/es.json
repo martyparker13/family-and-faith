@@ -306,7 +306,13 @@
     "prayerListHint": "Peticiones y oraciones respondidas",
     "kidQuestions": "Preguntas de los niños",
     "kidQuestionsHint": "Preguntas que los niños se hicieron durante la lectura",
-    "supportAppLink": "Donar o apoyar la app"
+    "supportAppLink": "Donar o apoyar la app",
+    "donatePrompt": {
+      "title": "Faith & Family sigue siendo gratis",
+      "body": "Sin anuncios, sin muro de pago y sin cuenta obligatoria. Si este ritmo diario ha sido una bendición en tu hogar, puedes dejar un agradecimiento único opcional. Nunca desbloquea funciones: solo ayuda a cubrir tiempo y alojamiento para que la app siga siendo gratis para cada familia.",
+      "cta": "Apoyar la app",
+      "dismiss": "Ahora no"
+    }
   },
   "plan": {
     "title": "Plan de lectura"
