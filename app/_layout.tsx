@@ -19,6 +19,7 @@ import React, { useEffect, useState } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { Confetti } from '@/components/Confetti';
+import { FamilySyncOnForeground } from '@/components/FamilySyncOnForeground';
 import { I18nProvider, useTranslation } from '@/i18n/context';
 import { resolveLocale, setActiveLocale } from '@/i18n/index';
 import { deepLinkToRoute } from '@/lib/import-data';
@@ -148,6 +149,7 @@ export default function RootLayout() {
     <SafeAreaProvider>
       <ThemeProvider>
         <I18nProvider>
+          <FamilySyncOnForeground />
           <RootStack />
           <CelebrationOverlay />
         </I18nProvider>

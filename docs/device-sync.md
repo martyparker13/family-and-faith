@@ -53,6 +53,27 @@ stored in Neon).
 5. In the app (build with env above): Settings → **Create family link** → copy
    invite code → second device **Join** → **Sync now** on both.
 
+## Automatic sync (foreground)
+
+When `EXPO_PUBLIC_SYNC_API_URL` (or donations URL fallback) is set and the
+device is **linked**, the app also syncs silently:
+
+| Trigger | Behavior |
+|---------|----------|
+| After launch | Once stores are hydrated (same moment as the main UI appears) |
+| Return to foreground | When `AppState` becomes `active` from background/inactive |
+
+**Network:** Automatic sync runs only when the device is connected and the
+link is **Wi‑Fi** (or `unknown` on simulators / some dev clients). On cellular,
+use **Sync now** in Settings.
+
+**UX:** No success alert. Failures update **last error** on the Link devices
+card (same field as manual sync). Successful auto syncs are debounced to at
+most once per 60 seconds; manual **Sync now** is never debounced.
+
+Implementation: `components/FamilySyncOnForeground.tsx`,
+`lib/sync/auto-family-sync.ts`.
+
 ## Privacy
 
 See `docs/privacy.html`. Sync stores family-entered content on our servers
@@ -61,5 +82,4 @@ when enabled; default builds without Link devices do not send family data.
 ## Roadmap (not in Phase 1)
 
 - Client-side E2E encryption (passphrase never sent to server)
-- Background sync on app open
 - Upload journal voice / challenge photos to blob storage
