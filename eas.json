@@ -12,11 +12,19 @@
     },
     "preview": {
       "distribution": "internal",
-      "channel": "preview"
+      "channel": "preview",
+      "env": {
+        "EXPO_PUBLIC_SYNC_API_URL": "https://faithnfamily.vercel.app",
+        "EXPO_PUBLIC_DONATIONS_API_URL": "https://faithnfamily.vercel.app"
+      }
     },
     "production": {
       "autoIncrement": true,
-      "channel": "production"
+      "channel": "production",
+      "env": {
+        "EXPO_PUBLIC_SYNC_API_URL": "https://faithnfamily.vercel.app",
+        "EXPO_PUBLIC_DONATIONS_API_URL": "https://faithnfamily.vercel.app"
+      }
     }
   },
   "submit": {
