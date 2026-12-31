@@ -9,6 +9,7 @@ import { SectionLabel } from '@/components/SectionLabel';
 import { useTranslation } from '@/i18n/context';
 import { isFamilySyncConfigured } from '@/lib/sync/config';
 import { apiCreateFamily, apiJoinFamily, SyncApiError } from '@/lib/sync/api';
+import { applySyncResult } from '@/lib/sync/apply-sync-result';
 import { runFamilySync } from '@/lib/sync/run-sync';
 import { useSyncLink } from '@/store/sync';
 
@@ -74,12 +75,11 @@ export function DeviceSyncSection() {
     try {
       const result = await runFamilySync(sync.deviceToken, sync.serverRevision);
       if (!result.ok) {
-        sync.setLastError(result.error);
+        applySyncResult(result);
         Alert.alert(t('sync.errorTitle'), result.error);
         return;
       }
-      sync.setServerRevision(result.revision);
-      sync.setLastSynced(new Date().toISOString());
+      applySyncResult(result);
       Alert.alert(t('sync.successTitle'), t('sync.successMessage'));
     } finally {
       setBusy(false);
