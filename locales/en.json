@@ -305,7 +305,8 @@
     "prayerList": "Prayer List",
     "prayerListHint": "Requests and answered prayers",
     "kidQuestions": "Kid Questions",
-    "kidQuestionsHint": "Questions children wondered during reading"
+    "kidQuestionsHint": "Questions children wondered during reading",
+    "supportAppLink": "Give a thank-you"
   },
   "plan": {
     "title": "Reading Plan"
